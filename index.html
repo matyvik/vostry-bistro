@@ -844,5 +844,220 @@
       renderBuilder();
     });
   </script>
+	<script>
+    const MENU_ITEMS = [
+      {
+        id: 'hovezi-punk',
+        name: 'HOVĚZÍ PUNK BOWL',
+        price: 219,
+        desc: 'Trhané hovězí na černém pivu, jasmínová rýže, nakládaná červená cibule, jalapeños, sezam, chipotle mayo.',
+        tag: 'BESTSELLER'
+      },
+      {
+        id: 'kureci-katsu',
+        name: 'VOSTRÝ KUŘECÍ KATSU',
+        price: 199,
+        desc: 'Křupavé panko kuře, rýže, zelný salát s limetkou, okurka, sriracha glazura, smažená cibulka.',
+        tag: 'KŘUPAVÝ'
+      },
+      {
+        id: 'veprovy-belly',
+        name: 'PORK BELLY RIOT',
+        price: 229,
+        desc: 'Pomalý pečený bůček v chilli-medové krustě, rýže, kimchi, jarní cibulka, zastřené vejce.',
+        tag: 'MASAKR'
+      },
+      {
+        id: 'tofu-anarchy',
+        name: 'CRISPY TOFU ANARCHY (V)',
+        price: 185,
+        desc: 'Smažené uzené tofu, rýže, edamame, avokádo, nakládaná ředkev, arašídovo-chilli omáčka.',
+        tag: 'VEGAN'
+      },
+      {
+        id: 'devil-bowl',
+        name: 'SYNKÁČ DEVIL BOWL',
+        price: 239,
+        desc: 'Dvojitá dávka trhaného masa, Carolina Reaper & habanero omáčka, rýže, kukuřice, zakysaná smetana.',
+        tag: 'EXTRÉM'
+      },
+      {
+        id: 'domaci-limo',
+        name: 'DOMÁCÍ ZÁZVOR & CHILLI LIMO 0,5L',
+        price: 69,
+        desc: 'Poctivý výluh z čerstvého zázvoru, limetky a špetky kajenského pepře.',
+        tag: 'PITÍ'
+      }
+    ];
+
+    const SPICE_LEVELS = [
+      { label: '0 - Pohoda (nepálí)', extra: 0 },
+      { label: '1 - Lehce štípne', extra: 0 },
+      { label: '2 - Vostrý (doporučeno)', extra: 0 },
+      { label: '3 - Peklo (+15 Kč)', extra: 15 }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem('vostry_cart') || '[]');
+
+    function renderMenu() {
+      const grid = document.getElementById('bowls-grid');
+      if (!grid) return;
+      grid.innerHTML = MENU_ITEMS.map(item => `
+        <div class="bg-neutral-900 border-2 border-neutral-700 hover:border-[#FFD000] p-5 flex flex-col justify-between transition">
+          <div>
+            <div class="flex justify-between items-start gap-2 mb-2">
+              <span class="bg-[#FFD000] text-black text-xs font-bold px-2 py-0.5 uppercase">${item.tag}</span>
+              <span class="font-display text-2xl text-[#FFD000]">${item.price} Kč</span>
+            </div>
+            <h3 class="font-display text-2xl uppercase text-white mb-2">${item.name}</h3>
+            <p class="text-sm text-gray-400 mb-4 leading-relaxed">${item.desc}</p>
+          </div>
+
+          <div class="space-y-3 pt-3 border-t border-neutral-800">
+            ${item.tag !== 'PITÍ' ? `
+              <div>
+                <label class="block text-xs text-gray-400 mb-1">Úroveň pálivosti:</label>
+                <select id="spice-${item.id}" class="w-full bg-black border border-neutral-700 text-xs text-white px-2 py-2 focus:border-[#FFD000] focus:outline-none">
+                  ${SPICE_LEVELS.map((s, idx) => `<option value="${idx}" ${idx === 2 ? 'selected' : ''}>${s.label}</option>`).join('')}
+                </select>
+              </div>
+            ` : ''}
+
+            <button type="button" onclick="addToCart('${item.id}')" class="w-full bg-white text-black hover:bg-[#FFD000] font-display text-lg uppercase py-2 transition cursor-pointer">
+              + PŘIDAT DO KOŠÍKU
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function addToCart(itemId) {
+      const item = MENU_ITEMS.find(i => i.id === itemId);
+      const spiceSelect = document.getElementById(`spice-${itemId}`);
+      const spiceIdx = spiceSelect ? parseInt(spiceSelect.value, 10) : 0;
+      const spiceObj = item.tag !== 'PITÍ' ? SPICE_LEVELS[spiceIdx] : { label: 'Bez úpravy', extra: 0 };
+
+      const cartKey = `${item.id}_${spiceObj.label}`;
+      const existing = cart.find(c => c.key === cartKey);
+
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key: cartKey,
+          name: item.name,
+          spice: item.tag !== 'PITÍ' ? spiceObj.label : '',
+          unitPrice: item.price + spiceObj.extra,
+          qty: 1
+        });
+      }
+
+      saveAndRenderCart();
+      toggleCart(true);
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex(c => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveAndRenderCart();
+    }
+
+    function saveAndRenderCart() {
+      localStorage.setItem('vostry_cart', JSON.stringify(cart));
+
+      const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+
+      const badge = document.getElementById('cart-badge');
+      const total = document.getElementById('cart-total');
+      const submitBtn = document.getElementById('submit-btn');
+      const container = document.getElementById('cart-items');
+
+      if (badge) badge.textContent = totalQty;
+      if (total) total.textContent = `${totalPrice} Kč`;
+      if (submitBtn) submitBtn.disabled = cart.length === 0;
+      if (!container) return;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p class="text-gray-500 text-center py-10">Košík je prázdný. Vyber si nějakou misku!</p>`;
+        return;
+      }
+
+      container.innerHTML = cart.map(item => `
+        <div class="bg-neutral-900 border border-neutral-800 p-3 flex justify-between items-center gap-3">
+          <div>
+            <div class="font-display text-lg text-white uppercase">${item.name}</div>
+            ${item.spice ? `<div class="text-xs text-[#FFD000]">${item.spice}</div>` : ''}
+            <div class="text-xs text-gray-400 mt-1">${item.unitPrice} Kč / ks</div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="changeQty('${item.key}', -1)" class="w-7 h-7 bg-neutral-800 hover:bg-red-600 text-white font-bold cursor-pointer">-</button>
+            <span class="w-6 text-center text-sm">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.key}', 1)" class="w-7 h-7 bg-neutral-800 hover:bg-[#FFD000] hover:text-black text-white font-bold cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      const overlay = document.getElementById('cart-overlay');
+      if (!drawer || !overlay) return;
+      if (open) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const time = document.getElementById('pickup-time').value;
+      const note = document.getElementById('cust-note').value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
+
+      const itemsList = cart.map(i => `${i.qty}× ${i.name} ${i.spice ? '(' + i.spice + ')' : ''} – ${i.unitPrice * i.qty} Kč`).join('<br>');
+
+      document.getElementById('order-code').textContent = orderCode;
+      document.getElementById('order-summary').innerHTML = `
+        <div><strong>Jméno:</strong> ${name} (${phone})</div>
+        <div><strong>Čas:</strong> ${time}</div>
+        ${note ? `<div><strong>Poznámka:</strong> ${note}</div>` : ''}
+        <hr class="border-neutral-700 my-2">
+        <div>${itemsList}</div>
+        <hr class="border-neutral-700 my-2">
+        <div class="text-[#FFD000] font-bold">Celkem: ${totalPrice} Kč</div>
+      `;
+
+      cart = [];
+      saveAndRenderCart();
+      toggleCart(false);
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('order-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    renderMenu();
+    saveAndRenderCart();
+  </script>
 </body>
 </html>
