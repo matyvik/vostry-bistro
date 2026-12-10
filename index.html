@@ -847,38 +847,73 @@
       }
     }
 
-    function submitOrder(e) {
-      e.preventDefault();
-      if (cart.length === 0) return;
+async function submitOrder(e) {
+  e.preventDefault();
+  if (cart.length === 0) return;
 
-      const name = document.getElementById('cust-name').value.trim();
-      const phone = document.getElementById('cust-phone').value.trim();
-      const time = document.getElementById('pickup-time').value;
-      const note = document.getElementById('cust-note').value.trim();
-      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-      const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
+  const WEB3FORMS_ACCESS_KEY = cbf99551-6171-47ad-a329-d0e98176b154;
+  const name = document.getElementById('cust-name').value.trim();
+  const phone = document.getElementById('cust-phone').value.trim();
+  const time = document.getElementById('pickup-time').value;
+  const note = document.getElementById('cust-note').value.trim();
+  const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+  const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
 
-      const itemsList = cart.map(i => `${i.qty}× ${i.title} (${i.meta}) – ${i.unitPrice * i.qty} Kč`).join('<br>');
+  const itemsText = cart
+    .map(i => `${i.qty}× ${i.title} [${i.meta}] – ${i.unitPrice * i.qty} Kč`)
+    .join('\n');
 
-      document.getElementById('order-code').textContent = orderCode;
-      document.getElementById('order-summary').innerHTML = `
-        <div><strong>Jméno:</strong> ${name} (${phone})</div>
-        <div><strong>Čas:</strong> ${time}</div>
-        ${note ? `<div><strong>Poznámka:</strong> ${note}</div>` : ''}
-        <hr class="border-neutral-700 my-2">
-        <div>${itemsList}</div>
-        <hr class="border-neutral-700 my-2">
-        <div class="text-[#FFD000] font-bold">Celkem: ${totalPrice} Kč</div>
-      `;
+  const itemsHtml = cart
+    .map(i => `${i.qty}× ${i.title} (${i.meta}) – ${i.unitPrice * i.qty} Kč`)
+    .join('<br>');
 
-      cart = [];
-      saveAndRenderCart();
-      toggleCart(false);
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: `Nová objednávka ${orderCode} (${totalPrice} Kč) – ${name}`,
+        from_name: 'Vostrý Bistro Web',
+        order_code: orderCode,
+        customer_name: name,
+        customer_phone: phone,
+        pickup_time: time,
+        note: note || '-',
+        total_price: `${totalPrice} Kč`,
+        items: itemsText
+      })
+    });
 
-      const modal = document.getElementById('order-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      alert('Objednávku se nepodařilo odeslat, zkus to prosím znovu.');
+      return;
     }
+  } catch (err) {
+    alert('Chyba připojení při odesílání objednávky.');
+    return;
+  }
+
+  document.getElementById('order-code').textContent = orderCode;
+  document.getElementById('order-summary').innerHTML = `
+    <div><strong>Jméno:</strong> ${name} (${phone})</div>
+    <div><strong>Čas:</strong> ${time}</div>
+    ${note ? `<div><strong>Poznámka:</strong> ${note}</div>` : ''}
+    <hr class="border-neutral-700 my-2">
+    <div>${itemsHtml}</div>
+    <hr class="border-neutral-700 my-2">
+    <div class="text-[#FFD000] font-bold">Celkem: ${totalPrice} Kč</div>
+  `;
+
+  cart = [];
+  saveAndRenderCart();
+  toggleCart(false);
+
+  const modal = document.getElementById('order-modal');
+  modal.classList.remove('hidden');
+  modal.classList.add('flex');
+}
 
     function closeModal() {
       const modal = document.getElementById('order-modal');
