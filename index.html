@@ -540,6 +540,9 @@
 
   <!-- Interactive Application Logic -->
   <script>
+    // SEM VLOŽ SVŮJ KLÍČ Z WEB3FORMS:
+    const WEB3FORMS_ACCESS_KEY = 'TVUJ_ACCESS_KEY_TADY';
+
     const SIGNATURE_BOWLS = [
       {
         id: 'sig-tofu',
@@ -847,73 +850,92 @@
       }
     }
 
-async function submitOrder(e) {
-  e.preventDefault();
-  if (cart.length === 0) return;
+    async function submitOrder(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
 
-  const WEB3FORMS_ACCESS_KEY = cbf99551-6171-47ad-a329-d0e98176b154;
-  const name = document.getElementById('cust-name').value.trim();
-  const phone = document.getElementById('cust-phone').value.trim();
-  const time = document.getElementById('pickup-time').value;
-  const note = document.getElementById('cust-note').value.trim();
-  const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
-  const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
+      const submitBtn = document.getElementById('submit-btn');
+      const name = document.getElementById('cust-name').value.trim();
+      const phone = document.getElementById('cust-phone').value.trim();
+      const time = document.getElementById('pickup-time').value;
+      const note = document.getElementById('cust-note').value.trim();
+      const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
+      const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
 
-  const itemsText = cart
-    .map(i => `${i.qty}× ${i.title} [${i.meta}] – ${i.unitPrice * i.qty} Kč`)
-    .join('\n');
+      const itemsText = cart
+        .map(i => `${i.qty}× ${i.title} [${i.meta}] – ${i.unitPrice * i.qty} Kč`)
+        .join('\n');
 
-  const itemsHtml = cart
-    .map(i => `${i.qty}× ${i.title} (${i.meta}) – ${i.unitPrice * i.qty} Kč`)
-    .join('<br>');
+      const itemsHtml = cart
+        .map(i => `${i.qty}× ${i.title} (${i.meta}) – ${i.unitPrice * i.qty} Kč`)
+        .join('<br>');
 
-  try {
-    const res = await fetch('https://api.web3forms.com/submit', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        access_key: WEB3FORMS_ACCESS_KEY,
-        subject: `Nová objednávka ${orderCode} (${totalPrice} Kč) – ${name}`,
-        from_name: 'Vostrý Bistro Web',
-        order_code: orderCode,
-        customer_name: name,
-        customer_phone: phone,
-        pickup_time: time,
-        note: note || '-',
-        total_price: `${totalPrice} Kč`,
-        items: itemsText
-      })
-    });
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'ODESÍLÁM...';
+      }
 
-    const data = await res.json();
-    if (!res.ok || !data.success) {
-      alert('Objednávku se nepodařilo odeslat, zkus to prosím znovu.');
-      return;
+      try {
+        if (WEB3FORMS_ACCESS_KEY && WEB3FORMS_ACCESS_KEY !== 'TVUJ_ACCESS_KEY_TADY') {
+          const res = await fetch('https://api.web3forms.com/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({
+              access_key: WEB3FORMS_ACCESS_KEY,
+              subject: `Nová objednávka ${orderCode} (${totalPrice} Kč) – ${name}`,
+              from_name: 'Vostrý Bistro Web',
+              order_code: orderCode,
+              customer_name: name,
+              customer_phone: phone,
+              pickup_time: time,
+              note: note || '-',
+              total_price: `${totalPrice} Kč`,
+              items: itemsText
+            })
+          });
+
+          const data = await res.json();
+          if (!res.ok || !data.success) {
+            alert('Objednávku se nepodařilo odeslat, zkus to prosím znovu.');
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = 'ODESLAT OBJEDNÁVKU';
+            }
+            return;
+          }
+        }
+      } catch (err) {
+        alert('Chyba připojení při odesílání objednávky.');
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'ODESLAT OBJEDNÁVKU';
+        }
+        return;
+      }
+
+      document.getElementById('order-code').textContent = orderCode;
+      document.getElementById('order-summary').innerHTML = `
+        <div><strong>Jméno:</strong> ${name} (${phone})</div>
+        <div><strong>Čas:</strong> ${time}</div>
+        ${note ? `<div><strong>Poznámka:</strong> ${note}</div>` : ''}
+        <hr class="border-neutral-700 my-2">
+        <div>${itemsHtml}</div>
+        <hr class="border-neutral-700 my-2">
+        <div class="text-[#FFD000] font-bold">Celkem: ${totalPrice} Kč</div>
+      `;
+
+      cart = [];
+      saveAndRenderCart();
+      toggleCart(false);
+
+      if (submitBtn) {
+        submitBtn.textContent = 'ODESLAT OBJEDNÁVKU';
+      }
+
+      const modal = document.getElementById('order-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
     }
-  } catch (err) {
-    alert('Chyba připojení při odesílání objednávky.');
-    return;
-  }
-
-  document.getElementById('order-code').textContent = orderCode;
-  document.getElementById('order-summary').innerHTML = `
-    <div><strong>Jméno:</strong> ${name} (${phone})</div>
-    <div><strong>Čas:</strong> ${time}</div>
-    ${note ? `<div><strong>Poznámka:</strong> ${note}</div>` : ''}
-    <hr class="border-neutral-700 my-2">
-    <div>${itemsHtml}</div>
-    <hr class="border-neutral-700 my-2">
-    <div class="text-[#FFD000] font-bold">Celkem: ${totalPrice} Kč</div>
-  `;
-
-  cart = [];
-  saveAndRenderCart();
-  toggleCart(false);
-
-  const modal = document.getElementById('order-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-}
 
     function closeModal() {
       const modal = document.getElementById('order-modal');
