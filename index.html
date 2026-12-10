@@ -44,7 +44,7 @@
       color: #EAEAEA;
       position: relative;
     }
-    
+
     html::before {
       content: "";
       position: fixed;
@@ -61,7 +61,7 @@
       box-shadow: 5px 5px 0px 0px rgba(0,0,0,0.8);
       background-color: #1a1a1a;
     }
-    
+
     .rough-box-yellow {
       border-radius: 255px 3px 225px 3px / 3px 225px 3px 255px !important;
       border: 2px solid #FFD000;
@@ -90,7 +90,7 @@
       box-shadow: 6px 7px 0px 0px #FFD000;
       border-color: #FFD000;
     }
-    
+
     .rough-btn.active {
       background-color: #FFD000;
       color: #111;
@@ -98,7 +98,7 @@
       box-shadow: inset 2px 2px 0px rgba(0,0,0,0.3);
       transform: translate(2px, 2px);
     }
-    
+
     .rough-btn.active-red {
       background-color: #E60012;
       color: #fff;
@@ -121,32 +121,43 @@
 </head>
 <body class="bg-vostry-bg text-vostry-text antialiased selection:bg-vostry-yellow selection:text-vostry-bg overflow-x-hidden">
 
-  <!-- Fixed Top Navigation Bar (Straight and Flush) -->
+  <!-- Fixed Top Navigation Bar -->
   <header id="mainHeader" class="fixed top-0 left-0 right-0 w-full z-50 bg-vostry-card border-b-2 border-vostry-border shadow-[0_5px_0_0_rgba(0,0,0,0.8)] backdrop-blur-sm bg-opacity-95">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-      
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+
       <!-- Wordmark Logo -->
-      <a href="#top" onclick="smoothScrollTo(event, 'top')" class="font-display text-3xl tracking-widest text-vostry-text uppercase hover:text-vostry-yellow transition-colors transform rotate-1">
+      <a href="#top" onclick="smoothScrollTo(event, 'top')" class="font-display text-2xl sm:text-3xl tracking-widest text-vostry-text uppercase hover:text-vostry-yellow transition-colors transform rotate-1 shrink-0">
         VOSTRÝ <span class="text-vostry-yellow">BISTRO</span>
       </a>
 
       <!-- Desktop Navigation Links -->
-      <nav aria-label="Hlavní navigace" class="hidden md:flex items-center gap-6 font-sans font-bold text-sm tracking-widest text-vostry-muted uppercase">
+      <nav aria-label="Hlavní navigace" class="hidden md:flex items-center gap-5 font-sans font-bold text-sm tracking-widest text-vostry-muted uppercase">
         <a href="#menu" onclick="smoothScrollTo(event, 'menu')" class="hover:text-vostry-yellow transition-colors transform hover:scale-110 hover:-rotate-2">Menu</a>
         <a href="#prostor" onclick="smoothScrollTo(event, 'prostor')" class="hover:text-vostry-yellow transition-colors transform hover:scale-110 hover:rotate-2">Prostor</a>
         <a href="#kontakt" onclick="smoothScrollTo(event, 'kontakt')" class="hover:text-vostry-yellow transition-colors transform hover:scale-110 hover:-rotate-1">Kontakt</a>
-        <a href="#configurator" onclick="smoothScrollTo(event, 'configurator')" class="rough-btn-yellow px-4 py-2 text-vostry-bg ml-4">Sestav misku</a>
+        <a href="#configurator" onclick="smoothScrollTo(event, 'configurator')" class="rough-btn-yellow px-3 py-1.5 text-vostry-bg">Sestav misku</a>
+        <button type="button" onclick="toggleCart(true)" class="rough-btn px-3 py-1.5 bg-vostry-bg text-vostry-text flex items-center gap-2 cursor-pointer">
+          <span>KOŠÍK</span>
+          <span id="cart-badge-desktop" class="bg-vostry-yellow text-black font-display text-base px-1.5 leading-tight">0</span>
+        </button>
       </nav>
 
-      <!-- Mobile Hamburger Button -->
-      <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" class="md:hidden p-2 text-vostry-text hover:text-vostry-yellow">
-        <svg id="iconOpen" class="w-8 h-8 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-        <svg id="iconClose" class="w-8 h-8 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
+      <!-- Mobile Cart + Hamburger -->
+      <div class="flex md:hidden items-center gap-2">
+        <button type="button" onclick="toggleCart(true)" class="rough-btn-yellow px-3 py-1.5 font-display text-base uppercase flex items-center gap-1.5 cursor-pointer">
+          <span>KOŠÍK</span>
+          <span id="cart-badge-mobile" class="bg-black text-vostry-yellow px-1.5 text-sm">0</span>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" onclick="toggleMobileMenu()" class="p-2 text-vostry-text hover:text-vostry-yellow">
+          <svg id="iconOpen" class="w-7 h-7 block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="iconClose" class="w-7 h-7 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Mobile Dropdown Menu -->
@@ -163,12 +174,11 @@
   <!-- Hero Section -->
   <section id="top" class="pt-32 pb-20 sm:pt-44 sm:pb-32 overflow-hidden">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      
-      <!-- Background rough splash graphic -->
+
       <div class="absolute top-10 right-10 w-64 h-64 bg-vostry-yellow opacity-10 rounded-full blur-3xl -z-10"></div>
-      
+
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-        
+
         <!-- Left Column: Headline -->
         <div class="lg:col-span-7 space-y-8 tilt-right z-10">
           <div class="inline-flex items-center gap-3 px-4 py-2 rough-box bg-black">
@@ -182,9 +192,9 @@
           </h1>
 
           <p class="text-base sm:text-lg text-vostry-muted max-w-lg leading-relaxed font-sans font-bold bg-black p-4 rough-box tilt-left">
-            > Poctivý suroviny. <br>
-            > Komplexní sacharidy.<br>
-            > Salsy, co tě proberou. <br>
+            &gt; Poctivý suroviny. <br>
+            &gt; Komplexní sacharidy.<br>
+            &gt; Salsy, co tě proberou. <br>
             Žádnej bullshit, jen dobrý jídlo.
           </p>
 
@@ -198,23 +208,22 @@
           </div>
         </div>
 
-        <!-- Right Column: Minimalist "Miska měsíce" Card -->
+        <!-- Right Column: Hit měsíce Card -->
         <div class="lg:col-span-5 relative z-10">
           <div class="rough-box-yellow p-6 sm:p-8 tilt-left bg-black">
             <div class="flex items-center justify-between pb-4 border-b-2 border-dashed border-vostry-border mb-6">
               <span class="font-sans font-bold text-lg uppercase tracking-widest text-vostry-yellow">HIT MĚSÍCE</span>
               <span class="font-display text-xl uppercase tracking-wider px-3 py-1 bg-vostry-red text-white rough-box tilt-right shadow-none">
-              Level 2/5
-            </span>
-          </div>
+                Level 2/5
+              </span>
+            </div>
 
-          <!-- Real Food Image -->
-          <div class="w-full h-48 bg-[#222] rough-box mb-6 flex items-center justify-center overflow-hidden tilt-right border-vostry-muted border">
-             <img src="image_2.png" alt="Miska" class="w-full h-full object-contain scale-110 drop-shadow-2xl">
-          </div>
+            <div class="w-full h-48 bg-[#222] rough-box mb-6 flex items-center justify-center overflow-hidden tilt-right border-vostry-muted border">
+              <img src="image_2.png" alt="Miska" class="w-full h-full object-contain scale-110 drop-shadow-2xl">
+            </div>
 
-          <div class="space-y-3 mb-6 font-sans">
-            <h2 class="font-display text-4xl text-vostry-text uppercase tracking-widest">Nuselská Trhaná</h2>
+            <div class="space-y-3 mb-6 font-sans">
+              <h2 class="font-display text-4xl text-vostry-text uppercase tracking-widest">Nuselská Trhaná</h2>
               <p class="text-sm text-vostry-muted font-bold leading-relaxed border-l-4 border-vostry-yellow pl-3">
                 Quinoa, 12h trhané hovězí, batáty, avokádo, chipotle, semínka.
               </p>
@@ -236,11 +245,11 @@
     </div>
   </section>
 
-  <!-- Menu Section -->
+  <!-- Signature Menu Section -->
   <section id="menu" class="py-24 relative">
     <div class="absolute inset-0 bg-vostry-yellow opacity-[0.03] pointer-events-none -z-10"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="mb-12 tilt-slight">
         <h2 class="font-display text-5xl sm:text-6xl text-vostry-yellow uppercase tracking-widest drop-shadow-[3px_3px_0_#111]">Signature Misky</h2>
         <p class="text-lg text-vostry-text mt-4 font-sans font-bold rough-box inline-block px-4 py-2 bg-black">
@@ -248,7 +257,6 @@
         </p>
       </div>
 
-      <!-- 4 Signature Bowls Grid -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="signatureMenuGrid"></div>
 
     </div>
@@ -257,23 +265,20 @@
   <!-- Bowl Configurator Section -->
   <section id="configurator" class="py-24 border-t-4 border-b-4 border-vostry-border bg-[#0a0a0a]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="mb-12 tilt-right">
         <h2 class="font-display text-5xl sm:text-6xl text-vostry-text uppercase tracking-widest">Postav si vlastní</h2>
-        <p class="text-lg text-vostry-muted mt-2 font-sans font-bold">
-          
-        </p>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        
+
         <!-- Left Column: Builder Steps -->
         <div class="lg:col-span-7 space-y-8 font-sans font-bold">
-          
+
           <!-- Step 1: Základ -->
           <div class="rough-box p-6 sm:p-8 tilt-slight">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">1. ZÁKLAD</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">1. ZÁKLAD</h3>
               <span class="text-xs uppercase text-vostry-muted bg-black px-2 py-1">1 volba</span>
             </div>
             <div id="stepBaseOptions" class="grid grid-cols-2 gap-4"></div>
@@ -282,7 +287,7 @@
           <!-- Step 2: Protein -->
           <div class="rough-box p-6 sm:p-8 tilt-left">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">2. PROTEIN</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">2. PROTEIN</h3>
               <span class="text-xs uppercase bg-black text-vostry-yellow px-2 py-1">Určuje cenu</span>
             </div>
             <div id="stepProteinOptions" class="grid grid-cols-1 gap-4"></div>
@@ -291,7 +296,7 @@
           <!-- Step 3: Zelenina -->
           <div class="rough-box p-6 sm:p-8 tilt-right">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">3. ZELENINA</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">3. ZELENINA</h3>
               <span class="text-xs uppercase text-vostry-muted bg-black px-2 py-1">Mixuj</span>
             </div>
             <div id="stepVeggieOptions" class="grid grid-cols-2 gap-4"></div>
@@ -300,7 +305,7 @@
           <!-- Step 4: Omáčka & Pálivost -->
           <div class="rough-box p-6 sm:p-8 tilt-slight">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">4. OMÁČKA</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">4. OMÁČKA</h3>
               <span class="font-display text-xl uppercase bg-vostry-red text-white px-3 py-1 rough-box shadow-none" id="stepHeatBadge">2/5</span>
             </div>
             <div id="stepSauceOptions" class="grid grid-cols-1 gap-4"></div>
@@ -309,7 +314,7 @@
           <!-- Step 5: Posyp -->
           <div class="rough-box p-6 sm:p-8 tilt-left">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">5. POSYP</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">5. POSYP</h3>
               <span class="text-xs uppercase text-vostry-muted bg-black px-2 py-1">Mixuj</span>
             </div>
             <div id="stepCrunchOptions" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></div>
@@ -318,14 +323,14 @@
           <!-- Step 6: Konzumace Toggle -->
           <div class="rough-box p-6 sm:p-8 tilt-right">
             <div class="flex items-center justify-between mb-6 border-b-2 border-dashed border-vostry-border pb-2">
-              <h3 class="font-display text-3xl uppercase text-vostry-text tracking-widest text-vostry-yellow">6. SERVIS</h3>
+              <h3 class="font-display text-3xl uppercase text-vostry-yellow tracking-widest">6. SERVIS</h3>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <button type="button" id="btnDiningIn" onclick="setConsumption('dinein')" class="p-4 rough-btn text-left flex flex-col gap-1 items-center justify-center text-center">
+              <button type="button" id="btnDiningIn" onclick="setConsumption('dinein')" class="p-4 rough-btn text-left flex flex-col gap-1 items-center justify-center text-center cursor-pointer">
                 <span class="font-display text-2xl uppercase tracking-widest">Na místě</span>
                 <span class="text-sm font-bold opacity-80">(Na porcelánu +0 Kč)</span>
               </button>
-              <button type="button" id="btnTakeAway" onclick="setConsumption('takeaway')" class="p-4 rough-btn text-left flex flex-col gap-1 items-center justify-center text-center">
+              <button type="button" id="btnTakeAway" onclick="setConsumption('takeaway')" class="p-4 rough-btn text-left flex flex-col gap-1 items-center justify-center text-center cursor-pointer">
                 <span class="font-display text-2xl uppercase tracking-widest">S sebou</span>
                 <span class="text-sm font-bold opacity-80">(V boxu +15 Kč)</span>
               </button>
@@ -337,15 +342,14 @@
         <!-- Right Column: Sticky Live Summary Card -->
         <div class="lg:col-span-5 lg:sticky lg:top-24 z-20 tilt-slight">
           <div class="rough-box-yellow p-6 sm:p-8 bg-black">
-            
+
             <div class="flex items-center justify-between pb-4 border-b-4 border-vostry-yellow mb-6">
               <h4 class="font-display text-4xl text-vostry-text uppercase tracking-widest">ÚČTENKA</h4>
               <span id="summaryHeatTag" class="font-display text-xl uppercase text-vostry-red border-2 border-vostry-red px-2 py-1 rough-box shadow-none">
-                Pálivost 2/5
+                LVL 2/5
               </span>
             </div>
 
-            <!-- Summary Rows -->
             <dl class="space-y-3 font-sans font-bold text-sm pb-6">
               <div class="flex justify-between gap-4 border-b border-dashed border-[#333] pb-1">
                 <dt class="text-vostry-muted uppercase">Základ:</dt>
@@ -353,7 +357,7 @@
               </div>
               <div class="flex justify-between gap-4 border-b border-dashed border-[#333] pb-1">
                 <dt class="text-vostry-muted uppercase">Protein:</dt>
-                <dd id="sumProtein" class="text-vostry-text text-right uppercase">Trhané hovězí</dd>
+                <dd id="sumProtein" class="text-vostry-text text-right uppercase">Kuřecí grill</dd>
               </div>
               <div class="flex justify-between gap-4 border-b border-dashed border-[#333] pb-1">
                 <dt class="text-vostry-muted uppercase">Zelenina:</dt>
@@ -373,21 +377,18 @@
               </div>
             </dl>
 
-            <!-- Total Price -->
             <div class="flex items-end justify-between pt-6 border-t-4 border-vostry-yellow">
               <span class="font-display text-3xl uppercase text-vostry-muted pb-1">CELKEM</span>
-              <span id="sumTotalPrice" class="font-display text-6xl text-vostry-yellow drop-shadow-[3px_3px_0_#E60012]">209 Kč</span>
+              <span id="sumTotalPrice" class="font-display text-6xl text-vostry-yellow drop-shadow-[3px_3px_0_#E60012]">199 Kč</span>
             </div>
 
-            <!-- Action Button -->
-            <button type="button" onclick="confirmBowlOrder()" class="w-full mt-8 py-4 rough-btn-yellow font-display text-3xl uppercase tracking-widest hover:scale-105">
-              OBJEDNAT
+            <button type="button" onclick="addConfiguredBowlToCart()" class="w-full mt-8 py-4 rough-btn-yellow font-display text-3xl uppercase tracking-widest hover:scale-105 cursor-pointer">
+              DO KOŠÍKU
             </button>
 
-            <!-- Inline Confirmation Message -->
             <div id="inlineConfirmation" class="hidden mt-6 bg-vostry-green text-black rough-box p-4 tilt-right border-black">
               <div class="font-display text-2xl uppercase tracking-widest mb-1">
-                Zapsáno!
+                Hozeno do košíku!
               </div>
               <p id="inlineConfirmationText" class="font-sans font-bold text-sm uppercase leading-relaxed"></p>
             </div>
@@ -403,15 +404,11 @@
   <section id="prostor" class="py-24 relative overflow-hidden">
     <div class="absolute inset-0 bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#1a1a1a_10px,#1a1a1a_20px)] opacity-50 z-0"></div>
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      
+
       <div class="mb-12 tilt-left">
         <h2 class="font-display text-5xl sm:text-6xl text-vostry-text uppercase tracking-widest">KDE TO SEŽEREŠ</h2>
-        <p class="text-lg text-vostry-muted mt-2 font-sans font-bold bg-black inline-block p-2 rough-box">
-          
-        </p>
       </div>
 
-      <!-- Static Minimal Labels (Rough) -->
       <div class="flex flex-wrap gap-4 font-display text-xl sm:text-2xl uppercase tracking-widest">
         <div class="px-6 py-4 bg-[#222] text-vostry-text rough-box tilt-right shadow-[3px_3px_0_#E60012]">
           Čalouněné boxy
@@ -433,43 +430,24 @@
     </div>
   </section>
 
-	<!-- Sekce Rezervace (Reservio) -->
-<section id="rezervace" class="max-w-6xl mx-auto px-4 py-16 border-t border-neutral-800 flex flex-col items-center text-center">
-  <h2 class="text-4xl md:text-5xl font-display text-[#FFD000] tracking-wider uppercase mb-4 transform -rotate-2">
-    Máš hlad? Zamluv si stůl
-  </h2>
-  <p class="text-gray-300 mb-8 max-w-lg">
-    Vyber si čas v rezervačním systému a stav se na vostrou misku.
-  </p>
+  <!-- Sekce Rezervace (Reservio) -->
+  <section id="rezervace" class="max-w-6xl mx-auto px-4 py-16 border-t border-neutral-800 flex flex-col items-center text-center">
+    <h2 class="text-4xl md:text-5xl font-display text-[#FFD000] tracking-wider uppercase mb-4 transform -rotate-2">
+      Máš hlad? Zamluv si stůl
+    </h2>
+    <p class="text-gray-300 mb-8 max-w-lg">
+      Vyber si čas v rezervačním systému a stav se na vostrou misku.
+    </p>
 
-  <div class="transform rotate-1 hover:-translate-y-1 hover:translate-x-1 transition-all">
-    <div class="reservio-button-container"
-         data-text="Vytvořit rezervaci"
-         data-size="medium"
-         data-color="#FFC000"
-         data-url="https://vostry-bistro.reservio.com">
-    </div>
-    <script src="https://cdn.reservio.com/widget/button-bundle.js"></script>
-  </div>
-</section>
-
-	<!-- Sekce Menu / Objednávání misek -->
-  <section id="menu" class="max-w-6xl mx-auto px-4 py-16 border-t border-neutral-800">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
-      <div>
-        <h2 class="font-display text-4xl md:text-6xl text-[#FFD000] uppercase tracking-wider -rotate-1">
-          VYBER SI MISKU
-        </h2>
-        <p class="text-gray-400 mt-2">Zvol úroveň pálivosti a hoď to do košíku. Vyzvednutí na pickup pultu do 15 minut.</p>
+    <div class="transform rotate-1 hover:-translate-y-1 hover:translate-x-1 transition-all">
+      <div class="reservio-button-container"
+           data-text="Vytvořit rezervaci"
+           data-size="medium"
+           data-color="#FFC000"
+           data-url="https://vostry-bistro.reservio.com">
       </div>
-
-      <button type="button" onclick="toggleCart(true)" class="bg-[#FFD000] text-black font-display text-lg uppercase px-4 py-2 border-2 border-white shadow-[4px_4px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 transition cursor-pointer self-start md:self-auto">
-        OTEVŘÍT KOŠÍK (<span id="cart-badge">0</span>)
-      </button>
+      <script src="https://cdn.reservio.com/widget/button-bundle.js"></script>
     </div>
-
-    <!-- Mřížka misek (generuje JS) -->
-    <div id="bowls-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
   </section>
 
   <!-- Boční panel KOŠÍK (Drawer) -->
@@ -519,11 +497,11 @@
       </button>
     </div>
   </div>
-	
+
   <!-- Footer Section -->
   <footer id="kontakt" class="py-16 bg-black border-t-8 border-vostry-text">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-      
+
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b-2 border-dashed border-vostry-border tilt-slight">
         <div>
           <span class="font-display text-4xl uppercase tracking-widest text-vostry-text block mb-2">
@@ -562,7 +540,6 @@
 
   <!-- Interactive Application Logic -->
   <script>
-    // Signature Bowls Data (Priced 179 Kč to 219 Kč for 25% margin)
     const SIGNATURE_BOWLS = [
       {
         id: 'sig-tofu',
@@ -581,14 +558,14 @@
       {
         id: 'sig-tempeh',
         name: 'Nuselský Tempeh',
-        ingredients: 'Quinoa, marinovaný tempeh, edamame, cibule, jalapeño salsa, oříšky.',
+        ingredients: 'Quinoa, marinovaný tempeh, edamame, cibule, jalapeno salsa, oříšky.',
         heat: '3/5',
         price: 189,
         preset: {
           base: 'Quinoa',
           protein: 'Marinovaný tempeh',
           veggies: ['Edamame', 'Cibule'],
-          sauce: 'Jalapeño salsa',
+          sauce: 'Jalapeno salsa',
           crunches: ['Oříšky']
         }
       },
@@ -634,7 +611,7 @@
       sauces: [
         { name: 'Bez chilli', heat: '0/5' },
         { name: 'Chipotle mayo', heat: '2/5' },
-        { name: 'Jalapeño salsa', heat: '3/5' },
+        { name: 'Jalapeno salsa', heat: '3/5' },
         { name: 'Habanero extrakt', heat: '5/5' }
       ],
       crunches: ['Semínka', 'Cibulka', 'Oříšky']
@@ -646,8 +623,10 @@
       veggies: ['Edamame', 'Avokádo'],
       sauce: 'Chipotle mayo',
       crunches: ['Semínka'],
-      consumption: 'dinein' // 'dinein' | 'takeaway'
+      consumption: 'dinein'
     };
+
+    let cart = JSON.parse(localStorage.getItem('vostry_cart') || '[]');
 
     function smoothScrollTo(event, targetId) {
       if (event) event.preventDefault();
@@ -698,13 +677,18 @@
             </div>
             <p class="font-sans font-bold text-sm text-vostry-muted leading-relaxed mb-6">${bowl.ingredients}</p>
           </div>
-          <div class="mt-auto flex items-center justify-between">
+          <div class="mt-auto flex flex-wrap items-center justify-between gap-2">
             <span class="font-display text-xl uppercase px-3 py-1 bg-vostry-red text-white rough-box shadow-none">
               LVL ${bowl.heat}
             </span>
-            <button type="button" onclick="loadPresetToBuilder(${idx})" class="rough-btn px-4 py-2 bg-vostry-bg font-display text-xl uppercase text-vostry-yellow hover:bg-vostry-yellow hover:text-black">
-              Upravit →
-            </button>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="loadPresetToBuilder(${idx})" class="rough-btn px-3 py-2 bg-vostry-bg font-display text-lg uppercase text-vostry-yellow hover:bg-vostry-yellow hover:text-black cursor-pointer">
+                Upravit
+              </button>
+              <button type="button" onclick="addSignatureToCart(${idx})" class="rough-btn-yellow px-4 py-2 font-display text-lg uppercase cursor-pointer">
+                + Košík
+              </button>
+            </div>
           </div>
         </article>
       `).join('');
@@ -721,6 +705,22 @@
       hideInlineConfirmation();
       renderBuilder();
       smoothScrollTo(null, 'configurator');
+    }
+
+    function addSignatureToCart(index) {
+      const item = SIGNATURE_BOWLS[index];
+      if (!item) return;
+      const surcharge = builderState.consumption === 'takeaway' ? 15 : 0;
+      const serviceLabel = builderState.consumption === 'takeaway' ? 'S sebou (+15 Kč)' : 'Na místě';
+      const unitPrice = item.price + surcharge;
+      const key = `sig_${item.id}_${builderState.consumption}`;
+
+      pushItemToCart({
+        key,
+        title: `${item.name} (${serviceLabel})`,
+        meta: `${item.preset.base} • ${item.preset.veggies.join(', ')} • ${item.preset.sauce} • ${item.preset.crunches.join(', ')}`,
+        unitPrice
+      });
     }
 
     function selectBase(baseName) { builderState.base = baseName; hideInlineConfirmation(); renderBuilder(); }
@@ -745,215 +745,43 @@
       if (box) box.classList.add('hidden');
     }
 
-    function confirmBowlOrder() {
+    function addConfiguredBowlToCart() {
       const box = document.getElementById('inlineConfirmation');
       const text = document.getElementById('inlineConfirmationText');
-      if (!box || !text) return;
 
       const selectedProtein = BUILDER_DATA.proteins.find(p => p.name === builderState.protein);
       const selectedSauce = BUILDER_DATA.sauces.find(s => s.name === builderState.sauce);
-      const total = selectedProtein.price + (builderState.consumption === 'takeaway' ? 15 : 0);
-      const serviceLabel = builderState.consumption === 'takeaway' ? 'Box S sebou' : 'Porcelán Na místě';
-
-      text.innerHTML = `> ZÁKLAD: ${builderState.base}<br>> PROTEIN: ${builderState.protein}<br>> OMÁČKA: ${selectedSauce.name}<br>> SERVIS: ${serviceLabel}<br>> CELKEM K PLATBĚ: <span class="text-xl text-black bg-vostry-yellow px-1">${total} Kč</span>`;
-      box.classList.remove('hidden');
-    }
-
-    function renderBuilder() {
-      const btnClass = "p-3 rough-btn text-center uppercase tracking-widest font-display text-xl bg-[#222] text-vostry-text";
-      
-      document.getElementById('stepBaseOptions').innerHTML = BUILDER_DATA.bases.map((b, i) => {
-        const active = builderState.base === b;
-        const tilt = i % 2 === 0 ? 'tilt-left' : 'tilt-right';
-        return `<button type="button" onclick="selectBase('${b}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${b}</button>`;
-      }).join('');
-
-      document.getElementById('stepProteinOptions').innerHTML = BUILDER_DATA.proteins.map((p, i) => {
-        const active = builderState.protein === p.name;
-        const tilt = i % 2 === 0 ? 'tilt-slight' : 'tilt-left';
-        return `
-          <button type="button" onclick="selectProtein('${p.name}')" class="p-4 rough-btn bg-[#222] flex items-center justify-between ${tilt} ${active ? 'active' : ''}">
-            <span class="font-display text-2xl uppercase tracking-widest">${p.name}</span>
-            <span class="font-sans font-bold text-lg ${active ? 'text-black' : 'text-vostry-yellow'}">${p.price} Kč</span>
-          </button>`;
-      }).join('');
-
-      document.getElementById('stepVeggieOptions').innerHTML = BUILDER_DATA.veggies.map((v, i) => {
-        const active = builderState.veggies.includes(v);
-        const tilt = i % 3 === 0 ? 'tilt-left' : (i % 2 === 0 ? 'tilt-right' : 'tilt-slight');
-        return `<button type="button" onclick="toggleVeggie('${v}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${v}</button>`;
-      }).join('');
-
-      document.getElementById('stepSauceOptions').innerHTML = BUILDER_DATA.sauces.map((s, i) => {
-        const active = builderState.sauce === s.name;
-        const tilt = i % 2 === 0 ? 'tilt-right' : 'tilt-left';
-        return `
-          <button type="button" onclick="selectSauce('${s.name}')" class="p-4 rough-btn bg-[#222] flex items-center justify-between ${tilt} ${active ? 'active-red' : ''}">
-            <span class="font-display text-2xl uppercase tracking-widest">${s.name}</span>
-            <span class="font-display text-lg px-2 py-1 rough-box shadow-none ${active ? 'bg-white text-vostry-red border-white' : 'bg-black text-white border-black'}">${s.heat}</span>
-          </button>`;
-      }).join('');
-
-      document.getElementById('stepCrunchOptions').innerHTML = BUILDER_DATA.crunches.map((c, i) => {
-        const active = builderState.crunches.includes(c);
-        const tilt = i % 2 === 0 ? 'tilt-left' : 'tilt-right';
-        return `<button type="button" onclick="toggleCrunch('${c}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${c}</button>`;
-      }).join('');
-
-      const btnDiningIn = document.getElementById('btnDiningIn');
-      const btnTakeAway = document.getElementById('btnTakeAway');
-      
-      if (builderState.consumption === 'dinein') {
-        btnDiningIn.classList.add('active', 'tilt-left');
-        btnDiningIn.classList.remove('tilt-right');
-        btnTakeAway.classList.remove('active', 'tilt-left');
-        btnTakeAway.classList.add('tilt-right');
-      } else {
-        btnTakeAway.classList.add('active', 'tilt-left');
-        btnTakeAway.classList.remove('tilt-right');
-        btnDiningIn.classList.remove('active', 'tilt-left');
-        btnDiningIn.classList.add('tilt-right');
-      }
-
-      // Summary Update
-      const proteinObj = BUILDER_DATA.proteins.find(p => p.name === builderState.protein);
-      const sauceObj = BUILDER_DATA.sauces.find(s => s.name === builderState.sauce);
       const surcharge = builderState.consumption === 'takeaway' ? 15 : 0;
-      const totalPrice = proteinObj.price + surcharge;
+      const total = selectedProtein.price + surcharge;
+      const serviceLabel = builderState.consumption === 'takeaway' ? 'S sebou (+15 Kč)' : 'Na místě';
 
-      document.getElementById('stepHeatBadge').textContent = sauceObj.heat;
-      document.getElementById('summaryHeatTag').textContent = `LVL ${sauceObj.heat}`;
-      document.getElementById('sumBase').textContent = builderState.base;
-      document.getElementById('sumProtein').textContent = builderState.protein;
-      document.getElementById('sumVeggies').textContent = builderState.veggies.length > 0 ? builderState.veggies.join(', ') : 'NIC';
-      document.getElementById('sumSauce').textContent = sauceObj.name;
-      document.getElementById('sumCrunch').textContent = builderState.crunches.length > 0 ? builderState.crunches.join(', ') : 'NIC';
+      const veggiesStr = builderState.veggies.length > 0 ? builderState.veggies.join(', ') : 'Bez zeleniny';
+      const crunchStr = builderState.crunches.length > 0 ? builderState.crunches.join(', ') : 'Bez posypu';
+      const meta = `${builderState.base} • ${veggiesStr} • ${selectedSauce.name} (${selectedSauce.heat}) • ${crunchStr}`;
+      const key = `custom_${builderState.base}_${builderState.protein}_${veggiesStr}_${selectedSauce.name}_${crunchStr}_${builderState.consumption}`;
 
-      const sumConsumptionEl = document.getElementById('sumConsumption');
-      if (builderState.consumption === 'dinein') {
-        sumConsumptionEl.textContent = 'Na porcelánu (+0 Kč)';
-      } else {
-        sumConsumptionEl.textContent = 'V boxu (+15 Kč)';
+      pushItemToCart({
+        key,
+        title: `Vlastní miska: ${builderState.protein} (${serviceLabel})`,
+        meta,
+        unitPrice: total
+      }, false);
+
+      if (box && text) {
+        text.innerHTML = `&gt; ZÁKLAD: ${builderState.base}<br>&gt; PROTEIN: ${builderState.protein}<br>&gt; OMÁČKA: ${selectedSauce.name}<br>&gt; SERVIS: ${serviceLabel}<br>&gt; CENA: <span class="text-xl text-black bg-vostry-yellow px-1">${total} Kč</span>`;
+        box.classList.remove('hidden');
       }
-
-      document.getElementById('sumTotalPrice').textContent = `${totalPrice} Kč`;
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      renderSignatureMenu();
-      renderBuilder();
-    });
-  </script>
-	<script>
-    const MENU_ITEMS = [
-      {
-        id: 'hovezi-punk',
-        name: 'HOVĚZÍ PUNK BOWL',
-        price: 219,
-        desc: 'Trhané hovězí na černém pivu, jasmínová rýže, nakládaná červená cibule, jalapeños, sezam, chipotle mayo.',
-        tag: 'BESTSELLER'
-      },
-      {
-        id: 'kureci-katsu',
-        name: 'VOSTRÝ KUŘECÍ KATSU',
-        price: 199,
-        desc: 'Křupavé panko kuře, rýže, zelný salát s limetkou, okurka, sriracha glazura, smažená cibulka.',
-        tag: 'KŘUPAVÝ'
-      },
-      {
-        id: 'veprovy-belly',
-        name: 'PORK BELLY RIOT',
-        price: 229,
-        desc: 'Pomalý pečený bůček v chilli-medové krustě, rýže, kimchi, jarní cibulka, zastřené vejce.',
-        tag: 'MASAKR'
-      },
-      {
-        id: 'tofu-anarchy',
-        name: 'CRISPY TOFU ANARCHY (V)',
-        price: 185,
-        desc: 'Smažené uzené tofu, rýže, edamame, avokádo, nakládaná ředkev, arašídovo-chilli omáčka.',
-        tag: 'VEGAN'
-      },
-      {
-        id: 'devil-bowl',
-        name: 'SYNKÁČ DEVIL BOWL',
-        price: 239,
-        desc: 'Dvojitá dávka trhaného masa, Carolina Reaper & habanero omáčka, rýže, kukuřice, zakysaná smetana.',
-        tag: 'EXTRÉM'
-      },
-      {
-        id: 'domaci-limo',
-        name: 'DOMÁCÍ ZÁZVOR & CHILLI LIMO 0,5L',
-        price: 69,
-        desc: 'Poctivý výluh z čerstvého zázvoru, limetky a špetky kajenského pepře.',
-        tag: 'PITÍ'
-      }
-    ];
-
-    const SPICE_LEVELS = [
-      { label: '0 - Pohoda (nepálí)', extra: 0 },
-      { label: '1 - Lehce štípne', extra: 0 },
-      { label: '2 - Vostrý (doporučeno)', extra: 0 },
-      { label: '3 - Peklo (+15 Kč)', extra: 15 }
-    ];
-
-    let cart = JSON.parse(localStorage.getItem('vostry_cart') || '[]');
-
-    function renderMenu() {
-      const grid = document.getElementById('bowls-grid');
-      if (!grid) return;
-      grid.innerHTML = MENU_ITEMS.map(item => `
-        <div class="bg-neutral-900 border-2 border-neutral-700 hover:border-[#FFD000] p-5 flex flex-col justify-between transition">
-          <div>
-            <div class="flex justify-between items-start gap-2 mb-2">
-              <span class="bg-[#FFD000] text-black text-xs font-bold px-2 py-0.5 uppercase">${item.tag}</span>
-              <span class="font-display text-2xl text-[#FFD000]">${item.price} Kč</span>
-            </div>
-            <h3 class="font-display text-2xl uppercase text-white mb-2">${item.name}</h3>
-            <p class="text-sm text-gray-400 mb-4 leading-relaxed">${item.desc}</p>
-          </div>
-
-          <div class="space-y-3 pt-3 border-t border-neutral-800">
-            ${item.tag !== 'PITÍ' ? `
-              <div>
-                <label class="block text-xs text-gray-400 mb-1">Úroveň pálivosti:</label>
-                <select id="spice-${item.id}" class="w-full bg-black border border-neutral-700 text-xs text-white px-2 py-2 focus:border-[#FFD000] focus:outline-none">
-                  ${SPICE_LEVELS.map((s, idx) => `<option value="${idx}" ${idx === 2 ? 'selected' : ''}>${s.label}</option>`).join('')}
-                </select>
-              </div>
-            ` : ''}
-
-            <button type="button" onclick="addToCart('${item.id}')" class="w-full bg-white text-black hover:bg-[#FFD000] font-display text-lg uppercase py-2 transition cursor-pointer">
-              + PŘIDAT DO KOŠÍKU
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function addToCart(itemId) {
-      const item = MENU_ITEMS.find(i => i.id === itemId);
-      const spiceSelect = document.getElementById(`spice-${itemId}`);
-      const spiceIdx = spiceSelect ? parseInt(spiceSelect.value, 10) : 0;
-      const spiceObj = item.tag !== 'PITÍ' ? SPICE_LEVELS[spiceIdx] : { label: 'Bez úpravy', extra: 0 };
-
-      const cartKey = `${item.id}_${spiceObj.label}`;
-      const existing = cart.find(c => c.key === cartKey);
-
+    function pushItemToCart(newItem, openDrawer = true) {
+      const existing = cart.find(c => c.key === newItem.key);
       if (existing) {
         existing.qty += 1;
       } else {
-        cart.push({
-          key: cartKey,
-          name: item.name,
-          spice: item.tag !== 'PITÍ' ? spiceObj.label : '',
-          unitPrice: item.price + spiceObj.extra,
-          qty: 1
-        });
+        cart.push({ ...newItem, qty: 1 });
       }
-
       saveAndRenderCart();
-      toggleCart(true);
+      if (openDrawer) toggleCart(true);
     }
 
     function changeQty(key, delta) {
@@ -972,33 +800,35 @@
       const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
       const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
 
-      const badge = document.getElementById('cart-badge');
-      const total = document.getElementById('cart-total');
+      const badgeDesktop = document.getElementById('cart-badge-desktop');
+      const badgeMobile = document.getElementById('cart-badge-mobile');
+      const totalEl = document.getElementById('cart-total');
       const submitBtn = document.getElementById('submit-btn');
       const container = document.getElementById('cart-items');
 
-      if (badge) badge.textContent = totalQty;
-      if (total) total.textContent = `${totalPrice} Kč`;
+      if (badgeDesktop) badgeDesktop.textContent = totalQty;
+      if (badgeMobile) badgeMobile.textContent = totalQty;
+      if (totalEl) totalEl.textContent = `${totalPrice} Kč`;
       if (submitBtn) submitBtn.disabled = cart.length === 0;
       if (!container) return;
 
       if (cart.length === 0) {
-        container.innerHTML = `<p class="text-gray-500 text-center py-10">Košík je prázdný. Vyber si nějakou misku!</p>`;
+        container.innerHTML = `<p class="text-gray-500 text-center py-10">Košík je prázdný. Sestav si misku nebo vyber hotovku!</p>`;
         return;
       }
 
       container.innerHTML = cart.map(item => `
-        <div class="bg-neutral-900 border border-neutral-800 p-3 flex justify-between items-center gap-3">
+        <div class="bg-neutral-900 border border-neutral-800 p-3 flex justify-between items-start gap-3">
           <div>
-            <div class="font-display text-lg text-white uppercase">${item.name}</div>
-            ${item.spice ? `<div class="text-xs text-[#FFD000]">${item.spice}</div>` : ''}
+            <div class="font-display text-lg text-white uppercase">${item.title}</div>
+            <div class="text-xs text-vostry-yellow mt-0.5">${item.meta}</div>
             <div class="text-xs text-gray-400 mt-1">${item.unitPrice} Kč / ks</div>
           </div>
 
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="changeQty('${item.key}', -1)" class="w-7 h-7 bg-neutral-800 hover:bg-red-600 text-white font-bold cursor-pointer">-</button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" onclick="changeQty('${item.key.replace(/'/g, "\\'")}', -1)" class="w-7 h-7 bg-neutral-800 hover:bg-red-600 text-white font-bold cursor-pointer">-</button>
             <span class="w-6 text-center text-sm">${item.qty}</span>
-            <button type="button" onclick="changeQty('${item.key}', 1)" class="w-7 h-7 bg-neutral-800 hover:bg-[#FFD000] hover:text-black text-white font-bold cursor-pointer">+</button>
+            <button type="button" onclick="changeQty('${item.key.replace(/'/g, "\\'")}', 1)" class="w-7 h-7 bg-neutral-800 hover:bg-[#FFD000] hover:text-black text-white font-bold cursor-pointer">+</button>
           </div>
         </div>
       `).join('');
@@ -1028,7 +858,7 @@
       const totalPrice = cart.reduce((sum, item) => sum + item.unitPrice * item.qty, 0);
       const orderCode = 'VB-' + Math.floor(1000 + Math.random() * 9000);
 
-      const itemsList = cart.map(i => `${i.qty}× ${i.name} ${i.spice ? '(' + i.spice + ')' : ''} – ${i.unitPrice * i.qty} Kč`).join('<br>');
+      const itemsList = cart.map(i => `${i.qty}× ${i.title} (${i.meta}) – ${i.unitPrice * i.qty} Kč`).join('<br>');
 
       document.getElementById('order-code').textContent = orderCode;
       document.getElementById('order-summary').innerHTML = `
@@ -1056,8 +886,90 @@
       modal.classList.remove('flex');
     }
 
-    renderMenu();
-    saveAndRenderCart();
+    function renderBuilder() {
+      const btnClass = "p-3 rough-btn text-center uppercase tracking-widest font-display text-xl bg-[#222] text-vostry-text cursor-pointer";
+
+      document.getElementById('stepBaseOptions').innerHTML = BUILDER_DATA.bases.map((b, i) => {
+        const active = builderState.base === b;
+        const tilt = i % 2 === 0 ? 'tilt-left' : 'tilt-right';
+        return `<button type="button" onclick="selectBase('${b}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${b}</button>`;
+      }).join('');
+
+      document.getElementById('stepProteinOptions').innerHTML = BUILDER_DATA.proteins.map((p, i) => {
+        const active = builderState.protein === p.name;
+        const tilt = i % 2 === 0 ? 'tilt-slight' : 'tilt-left';
+        return `
+          <button type="button" onclick="selectProtein('${p.name}')" class="p-4 rough-btn bg-[#222] flex items-center justify-between ${tilt} ${active ? 'active' : ''} cursor-pointer">
+            <span class="font-display text-2xl uppercase tracking-widest">${p.name}</span>
+            <span class="font-sans font-bold text-lg ${active ? 'text-black' : 'text-vostry-yellow'}">${p.price} Kč</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('stepVeggieOptions').innerHTML = BUILDER_DATA.veggies.map((v, i) => {
+        const active = builderState.veggies.includes(v);
+        const tilt = i % 3 === 0 ? 'tilt-left' : (i % 2 === 0 ? 'tilt-right' : 'tilt-slight');
+        return `<button type="button" onclick="toggleVeggie('${v}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${v}</button>`;
+      }).join('');
+
+      document.getElementById('stepSauceOptions').innerHTML = BUILDER_DATA.sauces.map((s, i) => {
+        const active = builderState.sauce === s.name;
+        const tilt = i % 2 === 0 ? 'tilt-right' : 'tilt-left';
+        return `
+          <button type="button" onclick="selectSauce('${s.name}')" class="p-4 rough-btn bg-[#222] flex items-center justify-between ${tilt} ${active ? 'active-red' : ''} cursor-pointer">
+            <span class="font-display text-2xl uppercase tracking-widest">${s.name}</span>
+            <span class="font-display text-lg px-2 py-1 rough-box shadow-none ${active ? 'bg-white text-vostry-red border-white' : 'bg-black text-white border-black'}">${s.heat}</span>
+          </button>`;
+      }).join('');
+
+      document.getElementById('stepCrunchOptions').innerHTML = BUILDER_DATA.crunches.map((c, i) => {
+        const active = builderState.crunches.includes(c);
+        const tilt = i % 2 === 0 ? 'tilt-left' : 'tilt-right';
+        return `<button type="button" onclick="toggleCrunch('${c}')" class="${btnClass} ${tilt} ${active ? 'active' : ''}">${c}</button>`;
+      }).join('');
+
+      const btnDiningIn = document.getElementById('btnDiningIn');
+      const btnTakeAway = document.getElementById('btnTakeAway');
+
+      if (builderState.consumption === 'dinein') {
+        btnDiningIn.classList.add('active', 'tilt-left');
+        btnDiningIn.classList.remove('tilt-right');
+        btnTakeAway.classList.remove('active', 'tilt-left');
+        btnTakeAway.classList.add('tilt-right');
+      } else {
+        btnTakeAway.classList.add('active', 'tilt-left');
+        btnTakeAway.classList.remove('tilt-right');
+        btnDiningIn.classList.remove('active', 'tilt-left');
+        btnDiningIn.classList.add('tilt-right');
+      }
+
+      const proteinObj = BUILDER_DATA.proteins.find(p => p.name === builderState.protein);
+      const sauceObj = BUILDER_DATA.sauces.find(s => s.name === builderState.sauce);
+      const surcharge = builderState.consumption === 'takeaway' ? 15 : 0;
+      const totalPrice = proteinObj.price + surcharge;
+
+      document.getElementById('stepHeatBadge').textContent = sauceObj.heat;
+      document.getElementById('summaryHeatTag').textContent = `LVL ${sauceObj.heat}`;
+      document.getElementById('sumBase').textContent = builderState.base;
+      document.getElementById('sumProtein').textContent = builderState.protein;
+      document.getElementById('sumVeggies').textContent = builderState.veggies.length > 0 ? builderState.veggies.join(', ') : 'NIC';
+      document.getElementById('sumSauce').textContent = sauceObj.name;
+      document.getElementById('sumCrunch').textContent = builderState.crunches.length > 0 ? builderState.crunches.join(', ') : 'NIC';
+
+      const sumConsumptionEl = document.getElementById('sumConsumption');
+      if (builderState.consumption === 'dinein') {
+        sumConsumptionEl.textContent = 'Na porcelánu (+0 Kč)';
+      } else {
+        sumConsumptionEl.textContent = 'V boxu (+15 Kč)';
+      }
+
+      document.getElementById('sumTotalPrice').textContent = `${totalPrice} Kč`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSignatureMenu();
+      renderBuilder();
+      saveAndRenderCart();
+    });
   </script>
 </body>
 </html>
