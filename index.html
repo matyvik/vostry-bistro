@@ -453,6 +453,73 @@
   </div>
 </section>
 
+	<!-- Sekce Menu / Objednávání misek -->
+  <section id="menu" class="max-w-6xl mx-auto px-4 py-16 border-t border-neutral-800">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+      <div>
+        <h2 class="font-display text-4xl md:text-6xl text-[#FFD000] uppercase tracking-wider -rotate-1">
+          VYBER SI MISKU
+        </h2>
+        <p class="text-gray-400 mt-2">Zvol úroveň pálivosti a hoď to do košíku. Vyzvednutí na pickup pultu do 15 minut.</p>
+      </div>
+
+      <button type="button" onclick="toggleCart(true)" class="bg-[#FFD000] text-black font-display text-lg uppercase px-4 py-2 border-2 border-white shadow-[4px_4px_0px_#fff] hover:translate-x-0.5 hover:translate-y-0.5 transition cursor-pointer self-start md:self-auto">
+        OTEVŘÍT KOŠÍK (<span id="cart-badge">0</span>)
+      </button>
+    </div>
+
+    <!-- Mřížka misek (generuje JS) -->
+    <div id="bowls-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+  </section>
+
+  <!-- Boční panel KOŠÍK (Drawer) -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/80 z-50 hidden"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-neutral-950 border-l-4 border-[#FFD000] z-50 transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b-2 border-neutral-800 flex items-center justify-between">
+      <h3 class="font-display text-3xl text-[#FFD000] uppercase">TVŮJ KOŠÍK</h3>
+      <button type="button" onclick="toggleCart(false)" class="text-gray-400 hover:text-white text-2xl px-2 cursor-pointer">✕</button>
+    </div>
+
+    <!-- Položky v košíku -->
+    <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-4"></div>
+
+    <!-- Formulář a odeslání objednávky -->
+    <div class="p-5 border-t-2 border-neutral-800 bg-black space-y-4">
+      <div class="flex justify-between items-center text-xl font-display">
+        <span>CELKEM K ÚHRADĚ:</span>
+        <span id="cart-total" class="text-[#FFD000] text-2xl">0 Kč</span>
+      </div>
+
+      <form id="order-form" onsubmit="submitOrder(event)" class="space-y-3">
+        <input type="text" id="cust-name" required placeholder="Tvoje jméno (na sáček)" class="w-full bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm text-white focus:border-[#FFD000] focus:outline-none" />
+        <input type="tel" id="cust-phone" required placeholder="Telefon" class="w-full bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm text-white focus:border-[#FFD000] focus:outline-none" />
+        <select id="pickup-time" class="w-full bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm text-white focus:border-[#FFD000] focus:outline-none">
+          <option value="Co nejdříve (cca 15 min)">Vyzvednutí: Co nejdříve (cca 15 min)</option>
+          <option value="Za 30 minut">Vyzvednutí: Za 30 minut</option>
+          <option value="Za 45 minut">Vyzvednutí: Za 45 minut</option>
+          <option value="Sním to na místě">Sním to přímo v bistru</option>
+        </select>
+        <textarea id="cust-note" rows="2" placeholder="Poznámka (bez koriandru, extra ubrousky...)" class="w-full bg-neutral-900 border border-neutral-700 px-3 py-2 text-sm text-white focus:border-[#FFD000] focus:outline-none"></textarea>
+
+        <button type="submit" id="submit-btn" class="w-full bg-[#FFD000] text-black font-display text-xl uppercase py-3 border-2 border-white shadow-[4px_4px_0px_#fff] hover:bg-yellow-300 transition cursor-pointer disabled:opacity-40">
+          ODESLAT OBJEDNÁVKU
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Potvrzovací modal po odeslání -->
+  <div id="order-modal" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center p-4">
+    <div class="bg-neutral-900 border-4 border-[#FFD000] max-w-md w-full p-6 shadow-[8px_8px_0px_#FFD000]">
+      <h3 class="font-display text-3xl text-[#FFD000] uppercase mb-2">OBJEDNÁVKA PŘIJATA!</h3>
+      <p class="text-sm text-gray-300 mb-4">Číslo objednávky: <strong id="order-code" class="text-[#FFD000]"></strong></p>
+      <div id="order-summary" class="bg-black border border-neutral-700 p-3 text-xs text-gray-300 space-y-1 mb-5"></div>
+      <button type="button" onclick="closeModal()" class="w-full bg-[#FFD000] text-black font-display text-lg uppercase py-2 cursor-pointer">
+        ZAVŘÍT
+      </button>
+    </div>
+  </div>
+	
   <!-- Footer Section -->
   <footer id="kontakt" class="py-16 bg-black border-t-8 border-vostry-text">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
